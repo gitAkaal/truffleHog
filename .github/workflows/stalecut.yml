@@ -1,0 +1,20 @@
+name: stalecut
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  stalecut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitAkaal/stalecut@f0e43da9d576cf9e01552e3bed408b2009bbdb66 # v0.6.1
